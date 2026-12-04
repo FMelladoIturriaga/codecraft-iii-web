@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeCraft III · Descarga el instalador</title>
+<meta name="description" content="Instala CodeCraft III con un clic y entra directo al servidor. Gratis y sin registro.">
+<link rel="icon" type="image/png" href="img/esmeraldas.png">
+<style>
+/* Fuente real de Minecraft, convertida desde el client.jar 26.3 (1 pixel del juego = 2 px a 16 px) */
+@font-face { font-family: "MC"; src: url("fuentes/minecraft.woff2") format("woff2"), url("fuentes/minecraft.ttf") format("truetype"); font-display: block; }
+
+:root {
+  --verde-claro: #7DFF6A;
+  --verde: #2FBF4A;
+  --verde-osc: #1f7a30;
+  --sombra: #0F2E17;
+  --fondo: #000;
+  --panel: #0b120c;
+  --borde: #1f3a24;
+  --texto: #fff;
+  --gris: #a8a8a8;
+  --gris-osc: #6a6a6a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: "MC", ui-monospace, monospace;
+  line-height: 1.6;
+  -webkit-font-smoothing: none;
+  text-shadow: 2px 2px 0 #2a2a2a;   /* sombra como el texto del juego */
+}
+a { color: inherit; text-decoration: none; }
+img.pixel { image-rendering: pixelated; }
+.contenedor { width: min(1100px, 100% - 48px); margin: 0 auto; }
+
+/* ---------- Título en dos verdes (igual que el mod) ---------- */
+.titulo { position: relative; display: inline-block; white-space: nowrap; line-height: 1; }
+.titulo .sombra, .titulo .texto { display: block; text-shadow: none; }
+.titulo .sombra { position: absolute; left: .1em; top: .1em; color: var(--sombra); }
+.titulo .texto {
+  position: relative;
+  background: linear-gradient(var(--verde-claro) 0 50%, var(--verde) 50% 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  height: 56px; padding: 0 36px;
+  font-family: inherit; font-size: 16px; color: #fff; cursor: pointer;
+  background: var(--verde);
+  border: 3px solid var(--sombra);
+  box-shadow: inset 3px 3px 0 var(--verde-claro), inset -3px -4px 0 var(--verde-osc);
+  text-shadow: 2px 2px 0 var(--sombra);
+  transition: transform .08s, filter .15s;
+}
+.btn:hover { filter: brightness(1.12); }
+.btn:active { transform: translateY(2px); }
+.btn.grande { height: 72px; padding: 0 52px; font-size: 32px; }
+.btn.gris {
+  background: #3a3a3a; border-color: #000;
+  box-shadow: inset 3px 3px 0 #5a5a5a, inset -3px -4px 0 #222; text-shadow: 2px 2px 0 #000;
+}
+
+/* ---------- Barra superior ---------- */
+.nav { position: sticky; top: 0; z-index: 10; background: rgba(0,0,0,.85); backdrop-filter: blur(6px); border-bottom: 1px solid #141414; }
+.nav .contenedor { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.nav .marca { display: flex; align-items: center; gap: 10px; font-size: 16px; }
+.nav .marca img { width: 40px; height: 40px; }
+.nav ul { display: flex; gap: 28px; list-style: none; font-size: 16px; color: var(--gris); }
+.nav ul a:hover { color: var(--verde-claro); }
+
+/* ---------- Portada ---------- */
+.portada {
+  text-align: center; padding: 72px 0 96px;
+  background: radial-gradient(ellipse 60% 55% at 50% 32%, rgba(47,191,74,.16), transparent 70%);
+}
+.portada .esmeraldas { display: block; width: 220px; height: 220px; margin: 0 auto 8px; animation: flotar 4s ease-in-out infinite; }
+@keyframes flotar { 50% { transform: translateY(-8px); } }
+.portada .titulo { font-size: 96px; }
+.portada .lema { font-size: 16px; line-height: 2; margin-top: 32px; }
+.portada .lema span { display: block; color: var(--gris); }
+.portada .btn { margin-top: 40px; }
+.portada .nota { margin-top: 16px; font-size: 16px; color: var(--gris-osc); }
+.portada .otro { display: inline-block; margin-top: 8px; font-size: 16px; color: var(--gris); border-bottom: 1px dashed var(--gris-osc); }
+
+/* ---------- Secciones ---------- */
+section { padding: 80px 0; border-top: 1px solid #111; }
+h2 { font-size: 32px; font-weight: normal; color: var(--verde-claro); text-shadow: 4px 4px 0 var(--sombra); margin-bottom: 12px; }
+.intro { color: var(--gris); font-size: 16px; max-width: 640px; margin-bottom: 40px; }
+
+.grilla { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.tarjeta { background: var(--panel); border: 2px solid var(--borde); padding: 24px; }
+.tarjeta .num { font-size: 32px; color: var(--verde-claro); text-shadow: 4px 4px 0 var(--sombra); line-height: 1; }
+.tarjeta h3 { font-size: 16px; color: #fff; font-weight: normal; margin: 12px 0 6px; }
+.tarjeta p { font-size: 16px; color: var(--gris); }
+
+/* Lista de lo que incluye */
+.incluye { list-style: none; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.incluye li { display: flex; gap: 14px; align-items: flex-start; font-size: 16px; }
+.incluye li::before { content: "✓"; color: var(--verde-claro); flex: none; }
+.incluye small { display: block; font-size: 16px; color: var(--gris-osc); }
+
+/* Launchers */
+.launchers { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.launcher { border: 2px solid #222; background: #0a0a0a; padding: 20px; }
+.launcher.rec { border-color: var(--verde); background: var(--panel); }
+.launcher h3 { font-size: 16px; font-weight: normal; }
+.launcher p { font-size: 16px; color: var(--gris); margin-top: 6px; }
+.launcher .etiqueta { display: inline-block; margin-top: 12px; font-size: 16px; color: var(--verde-claro); border: 2px solid var(--verde-osc); padding: 2px 10px; }
+
+/* Preguntas */
+details { border-bottom: 1px solid #1a1a1a; padding: 18px 0; }
+summary { cursor: pointer; font-size: 16px; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--verde-claro); }
+details[open] summary::after { content: "−"; }
+details p { margin-top: 12px; font-size: 16px; color: var(--gris); max-width: 760px; }
+
+/* Llamado a Discord */
+.discord { text-align: center; background: radial-gradient(ellipse 50% 70% at 50% 50%, rgba(47,191,74,.10), transparent 70%); }
+.discord p { color: var(--gris); margin: 8px 0 28px; }
+
+/* ---------- Pie con el logo de Asterx Studios ---------- */
+footer { border-top: 1px solid #141414; padding: 56px 0 40px; text-align: center; }
+footer .asterx { width: 96px; height: auto; opacity: .9; }
+footer .hecho { margin-top: 18px; font-size: 16px; color: var(--gris); }
+footer .legal { margin-top: 10px; font-size: 16px; color: var(--gris-osc); }
+
+/* ---------- Celular ---------- */
+@media (max-width: 640px) {
+  .nav ul { display: none; }
+  .portada { padding-top: 48px; }
+  .portada .esmeraldas { width: 160px; height: 160px; }
+  .btn.grande { width: 100%; padding: 0 16px; font-size: 16px; height: 60px; }
+  .portada .titulo { font-size: 32px; }
+  h2 { font-size: 24px; text-shadow: 3px 3px 0 var(--sombra); }
+  section { padding: 60px 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- Barra superior -->
+<nav class="nav">
+  <div class="contenedor">
+    <a href="#" class="marca"><img class="pixel" src="img/esmeraldas.png" alt="">CodeCraft III</a>
+    <ul>
+      <li><a href="#como">Cómo funciona</a></li>
+      <li><a href="#launchers">Launchers</a></li>
+      <li><a href="#preguntas">Preguntas</a></li>
+      <li><a href="#discord">Discord</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Portada -->
+<header class="portada">
+  <div class="contenedor">
+    <img class="esmeraldas pixel" src="img/esmeraldas.png" alt="Logo de CodeCraft III: tres esmeraldas">
+    <h1 class="titulo"><span class="sombra" aria-hidden="true">CodeCraft III</span><span class="texto">CodeCraft III</span></h1>
+    <p class="lema">Instala todo con un clic y entra directo al servidor.
+      <span>Solo necesitas Minecraft Java original. El instalador se encarga del resto.</span></p>
+    <a class="btn grande" href="#" id="descargar">Descargar instalador</a>
+    <p class="nota">Windows 10 y 11 · gratis · sin registro · versión 0.1.0</p>
+    <a class="otro" href="#preguntas">¿Windows te muestra un aviso azul?</a>
+  </div>
+</header>
+
+<!-- Cómo funciona -->
+<section id="como">
+  <div class="contenedor">
+    <h2>Cómo funciona</h2>
+    <p class="intro">Tres pasos. No tienes que abrir ninguna carpeta ni mover mods a mano.</p>
+    <div class="grilla">
+      <div class="tarjeta"><div class="num">1</div><h3>Descarga</h3><p>Baja el instalador desde esta página o desde el canal de Discord.</p></div>
+      <div class="tarjeta"><div class="num">2</div><h3>Instala</h3><p>Ábrelo, elige tu launcher y aprieta Instalar. Crea un perfil aparte, así tus mundos y mods de siempre no se tocan.</p></div>
+      <div class="tarjeta"><div class="num">3</div><h3>Juega</h3><p>Doble clic en el ícono CodeCraft III de tu escritorio, aprieta Jugar y entras al servidor.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Qué instala -->
+<section id="incluye">
+  <div class="contenedor">
+    <h2>Qué instala</h2>
+    <p class="intro">Todo lo que necesitas para jugar en el servidor, ya configurado.</p>
+    <ul class="incluye">
+      <li><div>Mod CodeCraft III<small>Pantallas e interfaces del servidor. Se actualiza solo dentro del juego.</small></div></li>
+      <li><div>Fabric y Fabric API<small>La base que hace funcionar los mods.</small></div></li>
+      <li><div>Mods de rendimiento<small>Sodium, Lithium, FerriteCore y más, para que el juego vaya fluido.</small></div></li>
+      <li><div>Perfil CodeCraft III<small>Con su propia carpeta, separado de tu Minecraft normal.</small></div></li>
+      <li><div>Servidor en tu lista<small>No tienes que copiar ninguna dirección.</small></div></li>
+      <li><div>Acceso directo<small>Un ícono en el escritorio que abre CodeCraft III con los botones Jugar, Reparar y Desinstalar.</small></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Launchers -->
+<section id="launchers">
+  <div class="contenedor">
+    <h2>Launchers compatibles</h2>
+    <p class="intro">El instalador encuentra los launchers que ya tienes. Si no tienes Prism, puede instalarlo por ti.</p>
+    <div class="launchers">
+      <div class="launcher rec"><h3>Prism Launcher</h3><p>El doble clic abre Minecraft y entra directo al servidor.</p><span class="etiqueta">Recomendado</span></div>
+      <div class="launcher"><h3>Launcher oficial</h3><p>Abre el launcher con CodeCraft III ya elegido. Aprietas Jugar y entras solo al servidor.</p></div>
+      <div class="launcher"><h3>Modrinth App</h3><p>Igual que el oficial: aprietas Jugar una vez y entras al servidor.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Preguntas -->
+<section id="preguntas">
+  <div class="contenedor">
+    <h2>Preguntas</h2>
+    <details>
+      <summary>Windows dice "Windows protegió tu PC". ¿Es seguro?</summary>
+      <p>Sí. Ese aviso sale con programas nuevos que aún no tienen firma digital. Aprieta "Más información" y luego "Ejecutar de todas formas". Solo pasa la primera vez.</p>
+    </details>
+    <details>
+      <summary>¿Necesito Minecraft original?</summary>
+      <p>Sí. Necesitas una cuenta de Minecraft Java Edition comprada. El instalador no incluye ni vende el juego.</p>
+    </details>
+    <details>
+      <summary>¿Se borran mis mundos o mis otros mods?</summary>
+      <p>No. CodeCraft III se instala en un perfil aparte con su propia carpeta. Tu Minecraft normal queda igual.</p>
+    </details>
+    <details>
+      <summary>¿Cómo actualizo?</summary>
+      <p>El mod te avisa dentro del juego cuando hay una versión nueva y se actualiza solo. Si algo falla, abre CodeCraft III desde el escritorio y aprieta "Reparar".</p>
+    </details>
+    <details>
+      <summary>¿Cómo lo desinstalo?</summary>
+      <p>Abre CodeCraft III desde el escritorio y aprieta "Desinstalar". Se borra el perfil, los mods y el ícono. Tu Minecraft normal queda igual.</p>
+    </details>
+    <details>
+      <summary>¿Funciona en Mac o Linux?</summary>
+      <p>Por ahora solo en Windows 10 y 11.</p>
+    </details>
+  </div>
+</section>
+
+<!-- Discord -->
+<section id="discord" class="discord">
+  <div class="contenedor">
+    <h2>Únete a la comunidad</h2>
+    <p>Novedades, ayuda y todo lo del pueblo, en nuestro Discord.</p>
+    <a class="btn gris" href="#">Entrar al Discord</a>
+  </div>
+</section>
+
+<!-- Pie -->
+<footer>
+  <div class="contenedor">
+    <img class="asterx" src="img/asterx_studios.png" alt="Asterx Studios">
+    <p class="hecho">CodeCraft III es un proyecto de Asterx Studios.</p>
+    <p class="legal">No es un producto oficial de Minecraft. No está aprobado ni asociado con Mojang ni Microsoft.</p>
+  </div>
+</footer>
+
+</body>
+</html>
