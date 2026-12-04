@@ -82,5 +82,15 @@
     }
   ],
   "pagina": "https://fmelladoiturriaga.github.io/codecraft-iii-web/",
-  "discord": ""
+  "discord": "",
+  "instalador": {
+    "id": "instalador",
+    "nombre": "Launcher CodeCraft III",
+    "archivo": "CodeCraft III.exe",
+    "version": "0.1.1",
+    "url": "https://github.com/FMelladoIturriaga/codecraft-iii-web/releases/download/v0.1.1/CodeCraft-III-Instalador.exe",
+    "sha1": "3e6a3f65da1743ee903e75f73d30c71f7e7e0382",
+    "sha512": "fa32c4439af3afb85785591fd23273e5aa95755a0bb1d44dc52144b548b1a0c64f0bd3667aae56c129bb09af6486da2d8e7a165b1b392176f107ca06f4f86a03",
+    "tamano": 11766784
+  }
 }
