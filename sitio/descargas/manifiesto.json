@@ -87,10 +87,10 @@
     "id": "instalador",
     "nombre": "Launcher CodeCraft III",
     "archivo": "CodeCraft III.exe",
-    "version": "0.1.3",
-    "url": "https://github.com/FMelladoIturriaga/codecraft-iii-web/releases/download/v0.1.0-launcher.3/CodeCraft-III-setup.exe",
-    "sha1": "a8a62fc9b8b58503d634c0e9b9c5ef300ba213d6",
-    "sha512": "3b70cb0baf96f15488bc7e7def09fa147c40a8f8175b71f761f4e2e9529f386acb04d60d2de7f73fdbdbd6da118ada80fe04460bec73b38c6931a1dcc4a49c29",
-    "tamano": 11811328
+    "version": "0.1.4",
+    "url": "https://github.com/FMelladoIturriaga/codecraft-iii-web/releases/download/v0.1.0-launcher.4/CodeCraft-III-setup.exe",
+    "sha1": "9cbe0b54cdbfb0493ec2c5e4d08f0d4bc16cdc35",
+    "sha512": "36902f57abbc4ccc5bf3d728278343881cf413dda520d9431cd308e240064d3227bebe75546224830d225fde0c87ec6429299e5ab3b1d72e5c813f0aa82a2053",
+    "tamano": 11852288
   }
 }
