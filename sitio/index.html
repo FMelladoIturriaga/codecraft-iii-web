@@ -253,6 +253,12 @@ footer .legal { margin-top: 10px; font-size: 16px; color: var(--gris-osc); }
       <summary>¿Cómo lo desinstalo?</summary>
       <p>Abre CodeCraft III desde el escritorio y aprieta "Desinstalar". También puedes hacerlo como con cualquier programa: Configuración &gt; Aplicaciones &gt; CodeCraft III &gt; Desinstalar. Se borra el perfil, los mods y el ícono. Tu Minecraft normal queda igual.</p>
     </details>
+    <details id="firma">
+      <summary>Política de firma de código y privacidad</summary>
+      <p>El instalador es de código abierto (licencia MIT): <a href="https://github.com/FMelladoIturriaga/codecraft-iii-launcher" target="_blank" rel="noopener">github.com/FMelladoIturriaga/codecraft-iii-launcher</a>. Se compila con GitHub Actions desde ese repositorio y estamos postulando a la firma de código gratuita de <a href="https://about.signpath.io/" target="_blank" rel="noopener">SignPath.io</a>, con certificado de <a href="https://signpath.org/" target="_blank" rel="noopener">SignPath Foundation</a>.</p>
+      <p>Autor, revisor y aprobador de cada versión: Felipe Mellado Iturriaga (Asterx Studios). Detalle en la <a href="https://github.com/FMelladoIturriaga/codecraft-iii-launcher/blob/main/CODE_SIGNING.md" target="_blank" rel="noopener">política de firma</a>.</p>
+      <p>Privacidad: el instalador y el launcher no recogen ni envían datos personales; solo se conectan para bajar los archivos desde sus fuentes oficiales y ver si el server está en línea. Detalle en la <a href="https://github.com/FMelladoIturriaga/codecraft-iii-launcher/blob/main/PRIVACY.md" target="_blank" rel="noopener">política de privacidad</a>.</p>
+    </details>
     <details>
       <summary>¿Funciona en Mac o Linux?</summary>
       <p>Por ahora solo en Windows 10 y 11.</p>
@@ -291,6 +297,7 @@ fetch("descargas/manifiesto.json").then((r) => r.json()).then((m) => {
   <div class="contenedor">
     <img class="asterx" src="img/asterx_studios.png" alt="Asterx Studios">
     <p class="hecho">CodeCraft III es un proyecto de Asterx Studios.</p>
+    <p class="legal"><a href="#firma">Política de firma de código y privacidad</a> · <a href="https://github.com/FMelladoIturriaga/codecraft-iii-launcher" target="_blank" rel="noopener">Código del instalador</a></p>
     <p class="legal">No es un producto oficial de Minecraft. No está aprobado ni asociado con Mojang ni Microsoft.</p>
   </div>
 </footer>
