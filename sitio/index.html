@@ -119,7 +119,11 @@ summary { cursor: pointer; font-size: 16px; list-style: none; display: flex; jus
 summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; color: var(--verde-claro); }
 details[open] summary::after { content: "−"; }
-details p { margin-top: 12px; font-size: 16px; color: var(--gris); max-width: 760px; }
+details p { margin-top: 12px; font-size: 16px; color: var(--gris); max-width: 760px; line-height: 1.6; }
+details p b { color: #fff; font-weight: normal; }
+details p a { color: var(--verde-claro); }
+details code { font-family: inherit; color: #fff; background: #141414; padding: 0 6px; }
+details code.hash { display: block; margin-top: 8px; padding: 6px 8px; overflow-wrap: anywhere; }
 
 /* Llamado a Discord */
 .discord { text-align: center; background: radial-gradient(ellipse 50% 70% at 50% 50%, rgba(47,191,74,.10), transparent 70%); }
@@ -167,7 +171,7 @@ footer .legal { margin-top: 10px; font-size: 16px; color: var(--gris-osc); }
       <span>Solo necesitas Minecraft Java original. El instalador se encarga del resto.</span></p>
     <a class="btn grande" href="https://github.com/FMelladoIturriaga/codecraft-iii-web/releases/latest/download/CodeCraft-III-setup.exe" id="descargar">Descargar instalador</a>
     <p class="nota">Windows 10 y 11 · gratis · sin registro · versión 0.1.0</p>
-    <a class="otro" href="#preguntas">¿Windows te muestra un aviso azul?</a>
+    <a class="otro" href="#aviso-windows">¿Windows te muestra un aviso?</a>
   </div>
 </header>
 
@@ -217,9 +221,21 @@ footer .legal { margin-top: 10px; font-size: 16px; color: var(--gris-osc); }
 <section id="preguntas">
   <div class="contenedor">
     <h2>Preguntas</h2>
-    <details>
+    <details id="aviso-windows">
       <summary>Windows dice "Windows protegió tu PC". ¿Es seguro?</summary>
-      <p>Sí. Ese aviso sale con programas nuevos que aún no tienen firma digital. Aprieta "Más información" y luego "Ejecutar de todas formas". Solo pasa la primera vez.</p>
+      <p>Sí. Ese aviso azul (SmartScreen) sale con todo programa nuevo que todavía no tiene firma digital ni muchas descargas. No significa que tenga un virus. Aprieta <b>Más información</b> y luego <b>Ejecutar de todas formas</b>. Solo pasa la primera vez: después se abre desde el ícono del escritorio sin avisos.</p>
+    </details>
+    <details>
+      <summary>Edge dice que el archivo "no se descarga habitualmente"</summary>
+      <p>Es el mismo aviso, pero del navegador. Pasa el mouse sobre la descarga, aprieta los tres puntos <b>…</b> y elige <b>Conservar</b>. Si pregunta otra vez, aprieta <b>Mostrar más</b> y <b>Conservar de todos modos</b>.</p>
+    </details>
+    <details>
+      <summary>Windows dice "Control inteligente de aplicaciones bloqueó..." y no me deja abrirlo</summary>
+      <p>Algunos PCs con Windows 11 recién instalado traen el Control inteligente de aplicaciones activado. Ese modo no deja abrir programas sin firma digital, y no tiene un botón para seguir. Estamos trabajando en la firma digital para que funcione también ahí. Mientras tanto, avísanos en Discord y te ayudamos. No te recomendamos desactivarlo: Windows no deja volver a activarlo sin reinstalar el sistema.</p>
+    </details>
+    <details>
+      <summary>¿Cómo sé que el archivo es el original?</summary>
+      <p>Bájalo solo desde esta página: el botón lleva a los releases oficiales de GitHub. Puedes revisarlo en <a id="vt" href="https://www.virustotal.com/" target="_blank" rel="noopener">VirusTotal</a>, que lo analiza con más de 60 antivirus. Para comprobar que es idéntico, en PowerShell escribe <code>Get-FileHash CodeCraft-III-setup.exe</code>: el resultado debe ser <code id="sha256" class="hash">…</code></p>
     </details>
     <details>
       <summary>¿Necesito Minecraft original?</summary>
@@ -243,6 +259,23 @@ footer .legal { margin-top: 10px; font-size: 16px; color: var(--gris-osc); }
     </details>
   </div>
 </section>
+
+<script>
+// Los enlaces a una pregunta la abren.
+function abrirPregunta() {
+  const d = location.hash && document.querySelector(location.hash);
+  if (d && d.tagName === "DETAILS") d.open = true;
+}
+window.addEventListener("hashchange", abrirPregunta);
+abrirPregunta();
+// Muestra la huella (SHA-256) del instalador actual y su enlace a VirusTotal.
+fetch("descargas/manifiesto.json").then((r) => r.json()).then((m) => {
+  const h = m.instalador && m.instalador.sha256;
+  if (!h) return;
+  document.getElementById("sha256").textContent = h.toUpperCase();
+  document.getElementById("vt").href = "https://www.virustotal.com/gui/file/" + h;
+}).catch(() => {});
+</script>
 
 <!-- Discord -->
 <section id="discord" class="discord">
