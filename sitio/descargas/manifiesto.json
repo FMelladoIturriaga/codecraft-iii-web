@@ -12,11 +12,10 @@
       "nombre": "Mod CodeCraft III",
       "archivo": "codecraft-0.1.0.jar",
       "version": "0.1.0",
-      "url": "https://fmelladoiturriaga.github.io/codecraft-iii-web/descargas/mods/codecraft-0.1.0.jar",
+      "url": "https://github.com/FMelladoIturriaga/codecraft-iii-web/releases/download/v0.1.0/codecraft-0.1.0.jar",
       "sha1": "6087ba8408fd9020e3afd1a7fac791eb08573f14",
       "sha512": "5e677ea778c3aff9d5dabcd8c6e719f90c8163e44d6f51a8d4bdb6734f2f7e0570757df93a2663393bb978871df2dda4c6f35cdcfe52cc18cba528df62d79449",
-      "tamano": 58020,
-      "interno": true
+      "tamano": 58020
     },
     {
       "id": "fabric-api",
