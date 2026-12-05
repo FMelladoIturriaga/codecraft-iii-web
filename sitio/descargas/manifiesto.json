@@ -12,11 +12,10 @@
       "nombre": "Mod CodeCraft III",
       "archivo": "codecraft-0.1.0.jar",
       "version": "0.1.0",
-      "url": "https://fmelladoiturriaga.github.io/codecraft-iii-web/descargas/mods/codecraft-0.1.0.jar",
+      "url": "https://github.com/FMelladoIturriaga/codecraft-iii-web/releases/download/v0.1.0/codecraft-0.1.0.jar",
       "sha1": "6087ba8408fd9020e3afd1a7fac791eb08573f14",
       "sha512": "5e677ea778c3aff9d5dabcd8c6e719f90c8163e44d6f51a8d4bdb6734f2f7e0570757df93a2663393bb978871df2dda4c6f35cdcfe52cc18cba528df62d79449",
-      "tamano": 58020,
-      "interno": true
+      "tamano": 58020
     },
     {
       "id": "fabric-api",
@@ -87,10 +86,11 @@
     "id": "instalador",
     "nombre": "Launcher CodeCraft III",
     "archivo": "CodeCraft III.exe",
-    "version": "0.1.4",
-    "url": "https://github.com/FMelladoIturriaga/codecraft-iii-web/releases/download/v0.1.0-launcher.4/CodeCraft-III-setup.exe",
-    "sha1": "9cbe0b54cdbfb0493ec2c5e4d08f0d4bc16cdc35",
-    "sha512": "36902f57abbc4ccc5bf3d728278343881cf413dda520d9431cd308e240064d3227bebe75546224830d225fde0c87ec6429299e5ab3b1d72e5c813f0aa82a2053",
-    "tamano": 11852288
+    "version": "0.2.0",
+    "url": "https://github.com/FMelladoIturriaga/codecraft-iii-launcher/releases/download/v0.2.0/CodeCraft-III-setup.exe",
+    "sha1": "69baf7d63dd42b5140def8aaf4d3409cb20bb280",
+    "sha512": "d393524f718a74bb01c036d55aba6e638a96f4e219b4cd32599e200cae7500cc3e5dc21f9ba6af2df74a348274242052d8f82a084a60cd65c7a7ae5dba5f1124",
+    "tamano": 11770368,
+    "sha256": "c6e2cb290c32b5cbddad34736824b9d887df5653e58dacc2ef357d45ca28d380"
   }
 }
